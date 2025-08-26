@@ -6,3 +6,14 @@
 [INFO]: 2025/08/26 18:01:01 cmd.go:145: list 
 [ERROR]: 2025/08/26 18:01:01 calendar.go:94: Error marshaling event
 [INFO]: 2025/08/26 18:01:12 cmd.go:145: exit 
+[INFO]: 2025/08/26 19:06:28 cmd.go:145: help 
+[INFO]: 2025/08/26 19:06:33 cmd.go:145: clear 
+[INFO]: 2025/08/26 19:09:05 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/26 19:09:05 calendar.go:143: calendar loaded
+[INFO]: 2025/08/26 19:09:16 cmd.go:145: help 
+[INFO]: 2025/08/26 19:09:34 cmd.go:145: addev goforawalk 2025-08-28
+[INFO]: 2025/08/26 19:09:34 calendar.go:40: event added: id=d183bc0b-e2bb-4283-82ed-1a6c823de242 title=goforawalk
+[INFO]: 2025/08/26 19:09:37 cmd.go:145: list 
+[INFO]: 2025/08/26 19:09:58 cmd.go:145: exit 
+[INFO]: 2025/08/26 19:09:58 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/26 19:09:58 calendar.go:126: calendar saved

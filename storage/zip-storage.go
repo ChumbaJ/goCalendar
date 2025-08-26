@@ -5,6 +5,8 @@ import (
 	"errors"
 	"io"
 	"os"
+
+	"github.com/ChumbaJ/goCalendar/logger"
 )
 
 type ZipStorage struct {
@@ -17,26 +19,59 @@ func NewZipStorage(filename string) *ZipStorage {
 
 func (z *ZipStorage) Save(data []byte) error {
 	f, err := os.Create(z.filename);
+	if err != nil {
+		logger.Error("zip storage: create file failed")
+		return err
+	}
 	defer f.Close();
 
 	zw := zip.NewWriter(f);
-	defer zw.Close();
+	defer func() {
+		if cerr := zw.Close(); cerr != nil {
+			logger.Error("zip storage: writer close failed")
+		}
+	}()
 
 	w, err := zw.Create("data")
-	_, err = w.Write(data);
+	if err != nil {
+		logger.Error("zip storage: create entry failed")
+		return err
+	}
+	if _, err = w.Write(data); err != nil {
+		logger.Error("zip storage: write failed")
+		return err
+	}
 
-	return err;
+	logger.Info("zip storage: save ok")
+	return nil;
 }
 
 func (z *ZipStorage) Load() ([]byte, error) {
-	r, _ := zip.OpenReader(z.filename);
+	r, err := zip.OpenReader(z.filename);
+	if err != nil {
+		logger.Error("zip storage: open reader failed")
+		return nil, err
+	}
 	defer r.Close();
 
-	if len(r.File) == 0 { return nil, errors.New("arhive is empty")  }
+	if len(r.File) == 0 { 
+		logger.Error("zip storage: archive is empty")
+		return nil, errors.New("arhive is empty")	
+	}
 
 	file := r.File[0];
-	rc, _ := file.Open();
+	rc, err := file.Open();
+	if err != nil {
+		logger.Error("zip storage: open file failed")
+		return nil, err
+	}
 	defer rc.Close();
 
-	return io.ReadAll(rc);
+	data, err := io.ReadAll(rc)
+	if err != nil {
+		logger.Error("zip storage: read failed")
+		return nil, err
+	}
+	logger.Info("zip storage: load ok")
+	return data, nil;
 }
