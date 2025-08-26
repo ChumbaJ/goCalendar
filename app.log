@@ -1,0 +1,8 @@
+[INFO]: 2025/08/26 17:57:34 cmd.go:145: list 
+[INFO]: 2025/08/26 17:58:02 cmd.go:145: addev wash_hands 2025-09-01
+[INFO]: 2025/08/26 17:58:10 cmd.go:145: addev washhands 2025-09-01
+[INFO]: 2025/08/26 17:58:16 cmd.go:145: list 
+[INFO]: 2025/08/26 17:58:26 cmd.go:145: exit 
+[INFO]: 2025/08/26 18:01:01 cmd.go:145: list 
+[ERROR]: 2025/08/26 18:01:01 calendar.go:94: Error marshaling event
+[INFO]: 2025/08/26 18:01:12 cmd.go:145: exit 
