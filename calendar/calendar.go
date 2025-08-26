@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/ChumbaJ/calendarapp/events"
-	"github.com/ChumbaJ/calendarapp/logger"
-	"github.com/ChumbaJ/calendarapp/reminder"
-	"github.com/ChumbaJ/calendarapp/storage"
+	"github.com/ChumbaJ/goCalendar/events"
+	"github.com/ChumbaJ/goCalendar/logger"
+	"github.com/ChumbaJ/goCalendar/reminder"
+	"github.com/ChumbaJ/goCalendar/storage"
 )
 
 type NotificationScheduler interface {

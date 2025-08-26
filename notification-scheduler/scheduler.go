@@ -3,7 +3,7 @@ package scheduler
 import (
 	"time"
 
-	"github.com/ChumbaJ/calendarapp/reminder"
+	"github.com/ChumbaJ/goCalendar/reminder"
 )
 
 type Scheduler struct {

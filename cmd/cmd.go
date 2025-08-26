@@ -8,8 +8,8 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/ChumbaJ/calendarapp/calendar"
-	"github.com/ChumbaJ/calendarapp/logger"
+	"github.com/ChumbaJ/goCalendar/calendar"
+	"github.com/ChumbaJ/goCalendar/logger"
 	"github.com/c-bata/go-prompt"
 	"github.com/google/shlex"
 )

@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/ChumbaJ/calendarapp/reminder"
+	"github.com/ChumbaJ/goCalendar/reminder"
 	"github.com/araddon/dateparse"
 	"github.com/google/uuid"
 )

@@ -1,4 +1,4 @@
-module github.com/ChumbaJ/calendarapp
+module github.com/ChumbaJ/goCalendar
 
 go 1.23.4
 

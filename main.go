@@ -3,12 +3,12 @@ package main
 import (
 	"fmt"
 
-	"github.com/ChumbaJ/calendarapp/calendar"
-	"github.com/ChumbaJ/calendarapp/cmd"
-	"github.com/ChumbaJ/calendarapp/logger"
+	"github.com/ChumbaJ/goCalendar/calendar"
+	"github.com/ChumbaJ/goCalendar/cmd"
+	"github.com/ChumbaJ/goCalendar/logger"
 
-	scheduler "github.com/ChumbaJ/calendarapp/notification-scheduler"
-	"github.com/ChumbaJ/calendarapp/storage"
+	scheduler "github.com/ChumbaJ/goCalendar/notification-scheduler"
+	"github.com/ChumbaJ/goCalendar/storage"
 )
 
 func main() {
