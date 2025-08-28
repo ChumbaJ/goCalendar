@@ -112,19 +112,3 @@ Run tests (with race detector recommended):
 go test ./...
 go test -race ./...
 ```
-
-## 🚧 Concurrency notes (future-proofing)
-
-- Scheduler owns timer creation; other packages interact via `Queue(...)` only.
-- If CLI and other goroutines mutate events concurrently, guard `calendarEvents` with a mutex (not required in the current single-threaded CLI flow).
-
-## 📌 Roadmap ideas
-
-- Atomic file writes in storage (tmp + rename)
-- Graceful shutdown (signals → stop scheduler → save)
-- Cancel reminders via scheduler API
-- More tests (reminders and restore path)
-
----
-
-Made with Go 💙. Contributions and ideas are welcome!

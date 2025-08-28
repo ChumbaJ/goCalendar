@@ -128,3 +128,6 @@
 [INFO]: 2025/08/28 16:39:06 cmd.go:140: clear 
 [INFO]: 2025/08/28 16:39:08 cmd.go:140: exit 
 [INFO]: 2025/08/28 16:39:08 zip-storage.go:45: zip storage: save ok
+[INFO]: 2025/08/28 16:50:22 zip-storage.go:75: zip storage: load ok
+[INFO]: 2025/08/28 16:50:24 cmd.go:140: exit 
+[INFO]: 2025/08/28 16:50:24 zip-storage.go:45: zip storage: save ok
