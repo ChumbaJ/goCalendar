@@ -18,7 +18,7 @@ func main() {
 	}
 	defer file.Close();
 
-	st := storage.NewZipStorage("./calendar.zip");
+	st := storage.NewJsonStorage("./calendar.json");
 	
 	schedulerService := scheduler.New()
 	go schedulerService.Start()

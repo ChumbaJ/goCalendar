@@ -131,3 +131,28 @@
 [INFO]: 2025/08/28 16:50:22 zip-storage.go:75: zip storage: load ok
 [INFO]: 2025/08/28 16:50:24 cmd.go:140: exit 
 [INFO]: 2025/08/28 16:50:24 zip-storage.go:45: zip storage: save ok
+[INFO]: 2025/08/28 16:57:19 zip-storage.go:75: zip storage: load ok
+[INFO]: 2025/08/28 16:57:24 cmd.go:140: help 
+[INFO]: 2025/08/28 16:58:04 cmd.go:140: add Meeting1 2025-12-01
+[INFO]: 2025/08/28 16:58:08 cmd.go:140: list 
+[INFO]: 2025/08/28 16:58:27 cmd.go:140: rm eve2
+[INFO]: 2025/08/28 16:58:29 cmd.go:140: list 
+[INFO]: 2025/08/28 16:59:07 cmd.go:140: setrem Meeting1 Hello 3s
+[INFO]: 2025/08/28 16:59:07 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 16:59:07 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 16:59:16 cmd.go:140: clear 
+[INFO]: 2025/08/28 16:59:46 cmd.go:140: rmrem Meeting1
+[INFO]: 2025/08/28 16:59:47 cmd.go:140: clear 
+[INFO]: 2025/08/28 16:59:48 cmd.go:140: list 
+[INFO]: 2025/08/28 17:00:03 cmd.go:140: setrem Meeting1 Hello 8s
+[INFO]: 2025/08/28 17:00:03 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:00:03 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:00:04 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:00:04 zip-storage.go:45: zip storage: save ok
+[INFO]: 2025/08/28 17:00:27 zip-storage.go:75: zip storage: load ok
+[INFO]: 2025/08/28 17:00:27 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:00:27 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:00:34 cmd.go:140: clear 
+[INFO]: 2025/08/28 17:01:07 cmd.go:140: clear 
+[INFO]: 2025/08/28 17:01:50 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:01:50 zip-storage.go:45: zip storage: save ok
