@@ -6,13 +6,13 @@ import (
 	"fmt"
 
 	"github.com/ChumbaJ/goCalendar/events"
-	"github.com/ChumbaJ/goCalendar/logger"
 	"github.com/ChumbaJ/goCalendar/reminder"
 	"github.com/ChumbaJ/goCalendar/storage"
 )
 
 type NotificationScheduler interface {
 	Queue(*reminder.Reminder) error 
+	Restore([]*reminder.Reminder) error
 }
 
 type Calendar struct {
@@ -29,60 +29,55 @@ func NewCalendar(s storage.Store, sch NotificationScheduler) Calendar {
 	}
 }
 
-func (c *Calendar) AddEvent(name string, at string) {
+func (c *Calendar) AddEvent(name string, at string) error {
 	event, err := events.New(name, at);
 	if err != nil {
-		logger.Error(fmt.Sprintf("failed to create event '%s': %v", name, err))
-		
+		return fmt.Errorf("create event %q failed: %w", name, err)
 	}
 
 	c.calendarEvents[event.ID] = event;
-	logger.Info(fmt.Sprintf("event added: id=%s title=%s", event.ID, event.Title))
+	return nil
 }
 
-func (c *Calendar) RemoveEvent(name string) {
+func (c *Calendar) RemoveEvent(name string) error {
 	event, err := c.findEventByName(name)
 	if err != nil { 
-		logger.Error(fmt.Sprintf("remove failed, event not found: %s: %v", name, err))
-		return 
+		return fmt.Errorf("remove event %q failed: %w", name, err)
 	}
 	delete(c.calendarEvents, event.ID)
-	logger.Info(fmt.Sprintf("event removed: id=%s title=%s", event.ID, event.Title))
+	return nil
 }
 
-func (c *Calendar) RenameEvent(name string, newName string) {
+func (c *Calendar) RenameEvent(name string, newName string) error {
 	event, err := c.findEventByName(name)
 	if err != nil {
-		logger.Error(fmt.Sprintf("rename failed, event not found: %s: %v", name, err))
-		return;
+		return fmt.Errorf("rename event %q failed: %w", name, err)
 	}
 	event.Title = newName;
-	logger.Info(fmt.Sprintf("event renamed: id=%s newTitle=%s", event.ID, newName))
+	return nil
 }
 
-func (c *Calendar) SetEventReminder(name string, msg string, after string) {
+func (c *Calendar) SetEventReminder(name string, msg string, after string) error {
 	event, err := c.findEventByName(name);
 	if err != nil {
-		logger.Error(fmt.Sprintf("set reminder failed, event not found: %s: %v", name, err))
-		return;
+		return fmt.Errorf("set reminder for %q failed: %w", name, err)
 	}
 
 	event.AddReminder(msg, after);
 	if err := c.scheduler.Queue(event.Reminder); err != nil {
-		logger.Error(fmt.Sprintf("queue reminder failed for event '%s': %v", name, err))
-		return
+		return fmt.Errorf("queue reminder for %q failed: %w", name, err)
 	}
-	logger.Info(fmt.Sprintf("reminder queued: eventId=%s after=%s", event.ID, after))
+	return nil
 }
 
-func (c *Calendar) RemoveEventReminder(name string) {
+func (c *Calendar) RemoveEventReminder(name string) error {
 	event, err := c.findEventByName(name);
 	if err != nil {
-		logger.Error(fmt.Sprintf("remove reminder failed, event not found: %s: %v", name, err))
+		return fmt.Errorf("remove reminder for %q failed: %w", name, err)
 	}
 
 	event.RemoveReminder();
-	logger.Info(fmt.Sprintf("reminder removed: eventId=%s", event.ID))
+	return nil
 }
 
 func (c *Calendar) findEventByName(name string) (*events.Event, error) {
@@ -93,7 +88,6 @@ func (c *Calendar) findEventByName(name string) (*events.Event, error) {
 	}
 
 	err := errors.New("event not found")
-	
 	return &events.Event{}, fmt.Errorf("can't find event by name: %w", err);
 }
 
@@ -101,8 +95,7 @@ func (c *Calendar) List() error {
 	for _, event := range c.calendarEvents {
 		eventJSON, err := json.MarshalIndent(event, "", "\t")
 		if err != nil {
-			logger.Error("Error marshaling event")
-			return err
+			return fmt.Errorf("marshal event %q failed: %w", event.Title, err)
 		}
 		
 		fmt.Printf("Event Name: %s\n%s\n", event.Title, string(eventJSON))
@@ -115,43 +108,39 @@ func (c *Calendar) Save() error {
 	data, err := json.Marshal(c.calendarEvents)
 
 	if err != nil {
-		logger.Error(fmt.Sprintf("save marshal failed: %v", err))
-		return err;
+		return fmt.Errorf("save marshal failed: %w", err)
 	}
 
 	if err := c.storage.Save(data); err != nil {
-		logger.Error(fmt.Sprintf("save to storage failed: %v", err))
-		return err
+		return fmt.Errorf("save to storage failed: %w", err)
 	}
-	logger.Info("calendar saved")
+
 	return nil;
 }
 
-func (c *Calendar) Load() {
+func (c *Calendar) Load() error {
 	byteData, readerr := c.storage.Load();
 	if readerr != nil {
-		logger.Error(fmt.Sprintf("load from storage failed: %v", readerr))
-		return;
+		return fmt.Errorf("load from storage failed: %w", readerr)
 	}
 	
 	err := json.Unmarshal(byteData, &c.calendarEvents)
 
 	if err != nil {
-		logger.Error(fmt.Sprintf("load unmarshal failed: %v", err))
-		return;
+		return fmt.Errorf("load unmarshal failed: %w", err)
 	}
-	logger.Info("calendar loaded")
-}
+	
 
-func (c *Calendar) Help() {
-	fmt.Println("Available commands:")
-	fmt.Println("  help      		- Shows this help message.")
-	fmt.Println("  clear     		- Clears the console.")
-	fmt.Println("  add       		- Adds an event with a name and an date argument.")
-	fmt.Println("  list      		- Lists all events.")
-	fmt.Println("  remove    		- Removes an event with a single name argument.")
-	fmt.Println("  update    		- Updates an event. Requires two arguments: name and new name.")
-	fmt.Println("  setrem    	- Sets a reminder to an event in a format: event-name message time(the reminder will proke after this time)")
-	fmt.Println("  rmrem     	- Removes an event reminder")
-	fmt.Println("  testNotif    	- Sends test PUSH notification through OS")
+	// Reschedule
+	var reminders []*reminder.Reminder;
+	for _, e := range c.calendarEvents {
+		reminders = append(reminders, e.Reminder)
+	}
+
+	err = c.scheduler.Restore(reminders)
+	if err != nil {
+		return fmt.Errorf("failed to restore reminders: %w", err)
+	}
+
+	return nil
 }

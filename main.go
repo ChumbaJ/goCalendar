@@ -18,15 +18,15 @@ func main() {
 	}
 	defer file.Close();
 
-	st := storage.NewJsonStorage("./calendar.json")
+	st := storage.NewZipStorage("./calendar.zip");
 	
 	schedulerService := scheduler.New()
 	go schedulerService.Start()
 
-	calendar := calendar.NewCalendar(st, schedulerService)
-	defer calendar.Save();
-	calendar.Load();
+	cal := calendar.NewCalendar(st, schedulerService)
+	cal.Load()
+	defer cal.Save()
 
-	cli := cmd.New(&calendar);
+	cli := cmd.New(&cal);
 	cli.Run()
 }

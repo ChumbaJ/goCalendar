@@ -1,8 +1,6 @@
 package reminder
 
 import (
-	"fmt"
-	"os/exec"
 	"strings"
 	"time"
 )
@@ -45,12 +43,13 @@ func (r *Reminder) Send() {
 	r.Sent = true;
 }
 
-// func (r *Reminder) Start() {
-// 	d := time.Until(r.At)
-// 	r.timer = time.AfterFunc(d, r.Send);
-// }
-
 func (r *Reminder) Stop() {
+	if r == nil {
+		return;
+	}
+	if r.Timer == nil {
+		return;
+	}
 	r.Timer.Stop();
 }
 
@@ -68,15 +67,8 @@ func parseHumanDuration(s string) (time.Duration, error) {
 	return time.ParseDuration(x)
 }
 
+
 func (r *Reminder) sendPushNotification(msg string) error {
-	cmd := exec.Command("powershell", "-Command", fmt.Sprintf(`New-BurntToastNotification -Text "Test Notification", "%s"`, msg))
-
-	err := cmd.Run();
-
-	if err != nil {
-		
-		return fmt.Errorf("error while sending notification: %w", err)
-	}
-	
-	return nil;
+	_ = platformNotify(msg)
+	return nil
 }

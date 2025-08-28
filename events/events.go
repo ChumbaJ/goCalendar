@@ -44,6 +44,9 @@ func (e *Event) AddReminder(message string, after string) {
 }
 
 func (e *Event) RemoveReminder() {
+	if e.Reminder == nil {
+		return;
+	}
 	e.Reminder.Stop();
 	e.Reminder = nil;
 }

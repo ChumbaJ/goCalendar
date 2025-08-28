@@ -12,7 +12,7 @@ type Scheduler struct {
 }
 
 func New() *Scheduler {
-	return &Scheduler{in: make(chan *reminder.Reminder)}
+	return &Scheduler{in: make(chan *reminder.Reminder, 64)}
 }
 
 func (s *Scheduler) Queue(r *reminder.Reminder) error {
@@ -24,7 +24,22 @@ func (s *Scheduler) Queue(r *reminder.Reminder) error {
 func (s *Scheduler) Start() {
 	for r := range s.in {
 		d := time.Until(r.At)
+
 		r.Timer = time.AfterFunc(d, r.Send)
 		logger.Info("scheduler: reminder scheduled")
 	}
+}
+
+func (s *Scheduler) Restore(reminders []*reminder.Reminder) error {
+	var lastErr error
+	for _, r := range reminders {
+		if r == nil { continue }
+		if r.Sent { continue }
+		err := s.Queue(r)
+		if err != nil {
+			logger.Error("scheduler: failed to queue reminder: " + err.Error())
+			lastErr = err
+		}
+	}
+	return lastErr
 }

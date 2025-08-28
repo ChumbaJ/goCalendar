@@ -28,9 +28,9 @@ type Cli struct {
 
 func New(c *calendar.Calendar) *Cli {
 	commands := map[string]*command{
-		"addev": {
-			name: "addev",
-			description: "adds an event | add <name> [YYYY-MM-DD]",
+		"add": {
+			name: "add",
+			description: "add <name> <YYYY-MM-DD or date/time>",
 			run: func(args []string) error {
 				if len(args) < 2 {
 					return errors.New("format: add \"event name\" \"date-time (optional)\"");
@@ -39,13 +39,12 @@ func New(c *calendar.Calendar) *Cli {
 				name := args[0];
 				at := args[1];
 
-				c.AddEvent(name, at)
-				return nil
+				return c.AddEvent(name, at)
 			},
 		},
-		"rmev": {
-			name: "rmev",
-			description: "removes an event | rmev <name>",
+		"rm": {
+			name: "rm",
+			description: "rm <name>",
 			run: func(args []string) error { 
 				if len(args) != 1 {
 					return errors.New("enter an event name")
@@ -53,13 +52,12 @@ func New(c *calendar.Calendar) *Cli {
 
 				name := args[0];
 				
-				c.RemoveEvent(name)
-				return nil
+				return c.RemoveEvent(name)
 			},
 		},
-		"renev": {
-			name: "renev",
-			description: "renames an event | update <old-name> <new-name>",
+		"rename": {
+			name: "rename",
+			description: "rename <old-name> <new-name>",
 			run: func(args []string) error {
 				if len(args) != 2 {
 					return errors.New("enter name and a new name");
@@ -69,59 +67,56 @@ func New(c *calendar.Calendar) *Cli {
 				name := args[0];
 				newName := args[1];
 
-				c.RenameEvent(name, newName)
-				return nil 
+				return c.RenameEvent(name, newName)
 			},
 		},
 		"list": {
 			name: "list",
-			description: "outputs all events",
-			run: func(args []string) error { c.List(); return nil },
+			description: "list all events",
+			run: func(args []string) error { return c.List() },
 		},
 		"exit": {
 			name: "exit",
-			description: "exits cli",
+			description: "exit CLI",
 			run: func(args []string) error { return nil },
 		},
 		"setrem": {
 			name: "setrem",
-			description: "sets an event reminder | setrem <event-name> \"message\" <delay in s,m,h,d> (10s, 1m, ...)",
+			description: "setrem <event-name> <message> <delay: 10s|1m|1h|1d>",
 			run: func(args []string) error { 
 				if len(args) != 3 {
-					return errors.New("uou must specify \"event-name\" \"message\" \"time\"")
+					return errors.New("you must specify \"event-name\" \"message\" \"time\"")
 				}
 
 				name := args[0];
 				msg := args[1];
 				after := args[2];
 
-				c.SetEventReminder(name, msg, after);
-				return nil 
+				return c.SetEventReminder(name, msg, after)
 			},
 		},
 		"rmrem": {
 			name: "rmrem",
-			description: "removes an event reminder | rmrem <event-name>",
+			description: "rmrem <event-name>",
 			run: func(args []string) error {
 				if len(args) != 1 {
-					fmt.Println("You must specify an <event-name>")
+					return errors.New("you must specify an <event-name>")
 				}
 		
 				name := args[0];
 
-				c.RemoveEventReminder(name)
-				return nil 
+				return c.RemoveEventReminder(name)
 			},
 		},
 		"clear": {
 			name: "clear",
-			description: "clears the console",
+			description: "clear the console",
 			run: func(args []string) error { Clear(); return nil },
 		},
 		"help": {
 			name: "help",
-			description: "outputs help",
-			run: func(args []string) error { c.Help(); return nil },
+			description: "show this help",
+			run: func(args []string) error { printHelp(); return nil },
 		},
 	}
 	
@@ -147,11 +142,12 @@ func (cli *Cli) executor(input string) {
 	if _, ok := cli.commands[command]; !ok {
 		fmt.Println("No such command")
 		return
-	};	
+	};
 
 	err = cli.commands[command].run(args)
 	if err != nil {
-		fmt.Print(err)
+		logger.Error(fmt.Sprintf("cmd=%s args=%q err=%v", command, args, err))
+		fmt.Println(err)
 		return
 	}
 }
@@ -181,6 +177,34 @@ func (cli *Cli) Run() {
 	)
 
 	p.Run();
+}
+
+func printHelp() {
+	fmt.Println("\nCalendar CLI")
+	fmt.Println("Usage:")
+	fmt.Println("  add <name> <date>")
+	fmt.Println("  rm <name>")
+	fmt.Println("  rename <old-name> <new-name>")
+	fmt.Println("  list")
+	fmt.Println("  setrem <event-name> <message> <delay>")
+	fmt.Println("  rmrem <event-name>")
+	fmt.Println("  clear | help | exit")
+	fmt.Println("")
+	fmt.Println("Commands:")
+	// aligned output
+	fmt.Printf("  %-10s %s\n", "add", "add <name> <YYYY-MM-DD or date/time>")
+	fmt.Printf("  %-10s %s\n", "rm", "rm <name>")
+	fmt.Printf("  %-10s %s\n", "rename", "rename <old-name> <new-name>")
+	fmt.Printf("  %-10s %s\n", "list", "list all events")
+	fmt.Printf("  %-10s %s\n", "setrem", "setrem <event-name> <message> <delay: 10s|1m|1h|1d>")
+	fmt.Printf("  %-10s %s\n", "rmrem", "rmrem <event-name>")
+	fmt.Printf("  %-10s %s\n", "clear", "clear the console")
+	fmt.Printf("  %-10s %s\n", "help", "show this help")
+	fmt.Printf("  %-10s %s\n", "exit", "exit CLI")
+	fmt.Println("")
+	fmt.Println("Examples:")
+	fmt.Println("  add \"Meeting\" 2025-01-01")
+	fmt.Println("  setrem \"Meeting\" \"Prepare slides\" 30m")
 }
 
 func Clear() {

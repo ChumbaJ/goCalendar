@@ -17,3 +17,114 @@
 [INFO]: 2025/08/26 19:09:58 cmd.go:145: exit 
 [INFO]: 2025/08/26 19:09:58 json-storage.go:26: json storage: save ok
 [INFO]: 2025/08/26 19:09:58 calendar.go:126: calendar saved
+[INFO]: 2025/08/28 15:47:02 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 15:47:05 cmd.go:140: help 
+[INFO]: 2025/08/28 15:47:24 cmd.go:140: clear 
+[INFO]: 2025/08/28 15:47:40 cmd.go:140: add eventwowowow 2025-08-31
+[ERROR]: 2025/08/28 15:47:40 cmd.go:149: cmd=add args=["eventwowowow" "2025-08-31"] err=create event "eventwowowow" failed: title length must be from 2 to 10 symbols and can contain only sybmols a-zA-Z0-9
+[INFO]: 2025/08/28 15:47:51 cmd.go:140: add eventwow 2025-08-31
+[INFO]: 2025/08/28 15:47:53 cmd.go:140: list 
+[INFO]: 2025/08/28 15:48:12 cmd.go:140: clear 
+[INFO]: 2025/08/28 15:48:17 cmd.go:140: clear 
+[INFO]: 2025/08/28 15:48:19 cmd.go:140: exit 
+[INFO]: 2025/08/28 15:48:19 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 15:48:23 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 15:48:26 cmd.go:140: list 
+[INFO]: 2025/08/28 15:48:32 cmd.go:140: exit 
+[INFO]: 2025/08/28 15:48:32 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 15:48:37 json-storage.go:37: json storage: load ok
+[ERROR]: 2025/08/28 15:48:37 main.go:34: load failed: load unmarshal failed: unexpected end of JSON input
+[INFO]: 2025/08/28 15:48:39 cmd.go:140: list 
+[INFO]: 2025/08/28 15:48:40 cmd.go:140: clear 
+[INFO]: 2025/08/28 15:48:40 cmd.go:140: list 
+[INFO]: 2025/08/28 15:48:48 cmd.go:140: add myevent1 2025-08-31
+[INFO]: 2025/08/28 15:48:51 cmd.go:140: list 
+[INFO]: 2025/08/28 15:48:53 cmd.go:140: exit 
+[INFO]: 2025/08/28 15:48:53 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 15:48:59 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 15:49:27 cmd.go:140: setrem myevent1 HELLO 5s
+[INFO]: 2025/08/28 15:49:27 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 15:49:27 scheduler.go:33: scheduler: reminder scheduled
+[INFO]: 2025/08/28 15:49:37 cmd.go:140: clear 
+[INFO]: 2025/08/28 15:49:38 cmd.go:140: exit 
+[INFO]: 2025/08/28 15:49:38 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 16:12:13 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 16:12:25 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 16:12:25 cmd.go:140: list 
+[INFO]: 2025/08/28 16:12:35 cmd.go:140: rm myevent1
+[INFO]: 2025/08/28 16:12:36 cmd.go:140: list 
+[INFO]: 2025/08/28 16:12:37 cmd.go:140: clear 
+[INFO]: 2025/08/28 16:12:47 cmd.go:140: add eve1 2025-08-31
+[INFO]: 2025/08/28 16:12:59 cmd.go:140: setrem eve1 HELLO 5s
+[INFO]: 2025/08/28 16:12:59 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 16:12:59 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 16:13:00 cmd.go:140: exit 
+[INFO]: 2025/08/28 16:13:00 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 16:13:18 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 16:13:18 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 16:13:18 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 16:13:21 cmd.go:140: clear 
+[INFO]: 2025/08/28 16:13:23 cmd.go:140: exit 
+[INFO]: 2025/08/28 16:13:23 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 16:21:33 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 16:21:35 cmd.go:140: help 
+[INFO]: 2025/08/28 16:22:01 cmd.go:140: add Meeting 2025-01-01
+[INFO]: 2025/08/28 16:22:16 cmd.go:140: setrem Meeting FUCK YOU 10min
+[ERROR]: 2025/08/28 16:22:16 cmd.go:149: cmd=setrem args=["Meeting" "FUCK" "YOU" "10min"] err=you must specify "event-name" "message" "time"
+[INFO]: 2025/08/28 16:22:29 cmd.go:140: setrem Meeting FUCKYOU 10min
+[INFO]: 2025/08/28 16:22:29 scheduler.go:22: scheduler: reminder queued
+[INFO]: 2025/08/28 16:22:29 scheduler.go:30: scheduler: reminder scheduled
+[INFO]: 2025/08/28 16:22:31 cmd.go:140: exit 
+[INFO]: 2025/08/28 16:22:31 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 16:23:47 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 16:23:48 scheduler.go:22: scheduler: reminder queued
+[INFO]: 2025/08/28 16:23:48 scheduler.go:30: scheduler: reminder scheduled
+[INFO]: 2025/08/28 16:23:51 cmd.go:140: help 
+[INFO]: 2025/08/28 16:23:52 cmd.go:140: help 
+[INFO]: 2025/08/28 16:23:53 cmd.go:140: help 
+[INFO]: 2025/08/28 16:23:54 cmd.go:140: help 
+[INFO]: 2025/08/28 16:24:01 cmd.go:140: clear 
+[INFO]: 2025/08/28 16:24:20 cmd.go:140: clear 
+[INFO]: 2025/08/28 16:24:20 cmd.go:140: exit 
+[INFO]: 2025/08/28 16:24:20 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 16:24:26 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 16:24:26 scheduler.go:22: scheduler: reminder queued
+[INFO]: 2025/08/28 16:24:26 scheduler.go:30: scheduler: reminder scheduled
+[INFO]: 2025/08/28 16:24:28 cmd.go:140: list 
+[INFO]: 2025/08/28 16:24:36 cmd.go:140: exit 
+[INFO]: 2025/08/28 16:24:36 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 16:34:58 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 16:34:58 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 16:34:58 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 16:34:59 cmd.go:140: list 
+[INFO]: 2025/08/28 16:35:15 cmd.go:140: add dohw 2025-12-01
+[INFO]: 2025/08/28 16:35:33 cmd.go:140: setrem dohw WEIJFWJEFOJWF 1h
+[INFO]: 2025/08/28 16:35:33 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 16:35:33 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 16:35:35 cmd.go:140: exit 
+[INFO]: 2025/08/28 16:35:35 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 16:35:59 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 16:35:59 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 16:35:59 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 16:36:00 cmd.go:140: list 
+[INFO]: 2025/08/28 16:36:01 cmd.go:140: clear 
+[INFO]: 2025/08/28 16:36:02 cmd.go:140: exit 
+[INFO]: 2025/08/28 16:36:02 json-storage.go:26: json storage: save ok
+[ERROR]: 2025/08/28 16:37:33 zip-storage.go:52: zip storage: open reader failed
+[INFO]: 2025/08/28 16:37:35 cmd.go:140: list 
+[INFO]: 2025/08/28 16:37:43 cmd.go:140: add eve2 2025-01-01
+[INFO]: 2025/08/28 16:37:47 cmd.go:140: exit 
+[INFO]: 2025/08/28 16:37:47 zip-storage.go:45: zip storage: save ok
+[INFO]: 2025/08/28 16:38:40 zip-storage.go:75: zip storage: load ok
+[INFO]: 2025/08/28 16:38:40 cmd.go:140: list 
+[INFO]: 2025/08/28 16:38:52 cmd.go:140: setrem eve2 HELLO 3s
+[INFO]: 2025/08/28 16:38:52 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 16:38:52 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 16:38:52 cmd.go:140: exit 
+[INFO]: 2025/08/28 16:38:52 zip-storage.go:45: zip storage: save ok
+[INFO]: 2025/08/28 16:39:04 zip-storage.go:75: zip storage: load ok
+[INFO]: 2025/08/28 16:39:04 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 16:39:04 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 16:39:06 cmd.go:140: clear 
+[INFO]: 2025/08/28 16:39:08 cmd.go:140: exit 
+[INFO]: 2025/08/28 16:39:08 zip-storage.go:45: zip storage: save ok
