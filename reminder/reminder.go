@@ -1,6 +1,7 @@
 package reminder
 
 import (
+	"fmt"
 	"strings"
 	"time"
 )
@@ -70,5 +71,6 @@ func parseHumanDuration(s string) (time.Duration, error) {
 
 func (r *Reminder) sendPushNotification(msg string) error {
 	_ = platformNotify(msg)
+	fmt.Println(msg)
 	return nil
 }

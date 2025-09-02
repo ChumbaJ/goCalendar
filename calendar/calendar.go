@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"sort"
 
 	"github.com/ChumbaJ/goCalendar/events"
 	"github.com/ChumbaJ/goCalendar/reminder"
@@ -30,6 +31,9 @@ func NewCalendar(s storage.Store, sch NotificationScheduler) Calendar {
 }
 
 func (c *Calendar) AddEvent(name string, at string) error {
+    if c.titleExists(name) {
+        return fmt.Errorf("event with title %q already exists", name)
+    }
 	event, err := events.New(name, at);
 	if err != nil {
 		return fmt.Errorf("create event %q failed: %w", name, err)
@@ -53,7 +57,15 @@ func (c *Calendar) RenameEvent(name string, newName string) error {
 	if err != nil {
 		return fmt.Errorf("rename event %q failed: %w", name, err)
 	}
-	event.Title = newName;
+	if event.Title == newName {
+		return nil
+	}
+	if c.titleExists(newName) {
+		return fmt.Errorf("event with title %q already exists", newName)
+	}
+	if err := event.Rename(newName); err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -91,14 +103,48 @@ func (c *Calendar) findEventByName(name string) (*events.Event, error) {
 	return &events.Event{}, fmt.Errorf("can't find event by name: %w", err);
 }
 
+func (c *Calendar) titleExists(title string) bool {
+    for _, e := range c.calendarEvents {
+        if e.Title == title {
+            return true
+        }
+    }
+    return false
+}
+
 func (c *Calendar) List() error {
-	for _, event := range c.calendarEvents {
-		eventJSON, err := json.MarshalIndent(event, "", "\t")
-		if err != nil {
-			return fmt.Errorf("marshal event %q failed: %w", event.Title, err)
+	if len(c.calendarEvents) == 0 {
+		fmt.Println("No events yet.")
+		return nil
+	}
+
+	var list []*events.Event
+	for _, e := range c.calendarEvents {
+		list = append(list, e)
+	}
+
+	sort.Slice(list, func(i, j int) bool {
+		return list[i].StartAt.Before(list[j].StartAt)
+	})
+
+	for _, e := range list {
+		when := e.StartAt.Format("Mon, 02 Jan 2006 15:04")
+		fmt.Printf("• %s\n", e.Title)
+		fmt.Printf("  When: %s\n", when)
+		fmt.Printf("  Priority: %s\n", e.Priority)
+
+		if e.Reminder != nil {
+			rWhen := e.Reminder.At.Format("02 Jan 2006 15:04")
+			status := "not sent"
+			if e.Reminder.Sent {
+				status = "sent"
+			}
+			fmt.Printf("  Reminder: %q at %s (%s)\n", e.Reminder.Message, rWhen, status)
+		} else {
+			fmt.Printf("  Reminder: none\n")
 		}
-		
-		fmt.Printf("Event Name: %s\n%s\n", event.Title, string(eventJSON))
+
+		fmt.Println("")
 	}
 
 	return nil

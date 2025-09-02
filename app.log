@@ -156,3 +156,247 @@
 [INFO]: 2025/08/28 17:01:07 cmd.go:140: clear 
 [INFO]: 2025/08/28 17:01:50 cmd.go:140: exit 
 [INFO]: 2025/08/28 17:01:50 zip-storage.go:45: zip storage: save ok
+[INFO]: 2025/08/28 17:21:16 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:21:16 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:21:16 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:21:19 cmd.go:140: help 
+[INFO]: 2025/08/28 17:21:27 cmd.go:140: list 
+[INFO]: 2025/08/28 17:21:41 cmd.go:140: rm Meeting
+[INFO]: 2025/08/28 17:21:44 cmd.go:140: list 
+[INFO]: 2025/08/28 17:21:50 cmd.go:140: clear 
+[INFO]: 2025/08/28 17:22:11 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:22:11 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:22:19 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:22:19 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:22:19 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:22:22 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:22:22 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:22:28 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:22:29 cmd.go:140: clear 
+[INFO]: 2025/08/28 17:22:30 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:22:30 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:25:24 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:25:26 cmd.go:140: help 
+[INFO]: 2025/08/28 17:25:33 cmd.go:140: list 
+[INFO]: 2025/08/28 17:25:43 cmd.go:140: add Meeting 2025-01-01
+[INFO]: 2025/08/28 17:25:44 cmd.go:140: list 
+[INFO]: 2025/08/28 17:26:17 cmd.go:140: setrem Meeting Hello 3s
+[INFO]: 2025/08/28 17:26:17 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:26:17 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:26:27 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:26:27 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:28:53 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:28:56 cmd.go:140: help 
+[INFO]: 2025/08/28 17:29:04 cmd.go:140: list 
+[INFO]: 2025/08/28 17:29:14 cmd.go:140: add eve1 2025-01-01
+[INFO]: 2025/08/28 17:29:16 cmd.go:140: list 
+[INFO]: 2025/08/28 17:29:28 cmd.go:140: eixt 
+[INFO]: 2025/08/28 17:29:29 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:29:29 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:29:36 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:29:38 cmd.go:140: help 
+[INFO]: 2025/08/28 17:29:43 cmd.go:140: list 
+[INFO]: 2025/08/28 17:29:56 cmd.go:140: add eve1 2025-01-01
+[INFO]: 2025/08/28 17:30:02 cmd.go:140: clear 
+[INFO]: 2025/08/28 17:30:03 cmd.go:140: clear 
+[INFO]: 2025/08/28 17:30:04 cmd.go:140: list 
+[INFO]: 2025/08/28 17:30:07 cmd.go:140: rm eve1
+[INFO]: 2025/08/28 17:30:09 cmd.go:140: lisit 
+[INFO]: 2025/08/28 17:30:09 cmd.go:140: list 
+[INFO]: 2025/08/28 17:30:12 cmd.go:140: rm eve1
+[INFO]: 2025/08/28 17:30:13 cmd.go:140: list 
+[INFO]: 2025/08/28 17:30:14 cmd.go:140: clear 
+[INFO]: 2025/08/28 17:30:17 cmd.go:140: add eve1
+[ERROR]: 2025/08/28 17:30:17 cmd.go:149: cmd=add args=["eve1"] err=format: add "event name" "date-time (optional)"
+[INFO]: 2025/08/28 17:30:28 cmd.go:140: add eve1 2025-01-01
+[INFO]: 2025/08/28 17:30:30 cmd.go:140: clear 
+[INFO]: 2025/08/28 17:30:31 cmd.go:140: lsit 
+[INFO]: 2025/08/28 17:30:31 cmd.go:140: list 
+[INFO]: 2025/08/28 17:31:05 cmd.go:140: setrem eve1 HelloWorld 3s
+[INFO]: 2025/08/28 17:31:05 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:31:05 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:31:28 cmd.go:140: list 
+[INFO]: 2025/08/28 17:31:44 cmd.go:140: rmrem eve1
+[INFO]: 2025/08/28 17:31:45 cmd.go:140: list 
+[INFO]: 2025/08/28 17:32:33 cmd.go:140: setrem eve1 Hello 5s
+[INFO]: 2025/08/28 17:32:33 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:32:33 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:32:34 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:32:34 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:32:44 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:32:44 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:32:44 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:32:54 cmd.go:140: list 
+[INFO]: 2025/08/28 17:33:07 cmd.go:140: exir 
+[INFO]: 2025/08/28 17:33:08 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:33:08 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:34:48 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:34:51 cmd.go:140: help 
+[INFO]: 2025/08/28 17:34:57 cmd.go:140: list 
+[INFO]: 2025/08/28 17:35:02 cmd.go:140: add eve1
+[ERROR]: 2025/08/28 17:35:02 cmd.go:149: cmd=add args=["eve1"] err=format: add "event name" "date-time (optional)"
+[INFO]: 2025/08/28 17:35:09 cmd.go:140: add eve1 2025-01-01
+[INFO]: 2025/08/28 17:35:12 cmd.go:140: list 
+[INFO]: 2025/08/28 17:35:37 cmd.go:140: setrem eve1 HelloWorld 3s
+[INFO]: 2025/08/28 17:35:37 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:35:37 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:35:48 cmd.go:140: list 
+[INFO]: 2025/08/28 17:36:03 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:36:03 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:36:16 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:36:22 cmd.go:140: add eve2 2024
+[INFO]: 2025/08/28 17:36:34 cmd.go:140: setrem eve2 hello 3s
+[INFO]: 2025/08/28 17:36:34 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:36:34 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:36:35 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:36:35 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:36:48 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:36:48 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:36:48 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:37:08 cmd.go:140: clear 
+[INFO]: 2025/08/28 17:37:14 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:37:14 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:38:39 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:38:40 cmd.go:140: help 
+[INFO]: 2025/08/28 17:38:45 cmd.go:140: list 
+[INFO]: 2025/08/28 17:38:48 cmd.go:140: add eve1 2025
+[INFO]: 2025/08/28 17:38:50 cmd.go:140: list 
+[INFO]: 2025/08/28 17:39:10 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:39:10 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:42:49 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:42:51 cmd.go:140: help 
+[INFO]: 2025/08/28 17:42:55 cmd.go:140: list 
+[INFO]: 2025/08/28 17:42:58 cmd.go:140: add eve1 2025
+[INFO]: 2025/08/28 17:42:59 cmd.go:140: list 
+[INFO]: 2025/08/28 17:43:17 cmd.go:140: setrem eve1 hello 3s
+[INFO]: 2025/08/28 17:43:17 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:43:17 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:43:33 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:43:33 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:43:51 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:43:52 cmd.go:140: list 
+[INFO]: 2025/08/28 17:43:56 cmd.go:140: rmrem eve1
+[INFO]: 2025/08/28 17:43:58 cmd.go:140: list 
+[INFO]: 2025/08/28 17:44:09 cmd.go:140: setrem eve1 hello 3s
+[INFO]: 2025/08/28 17:44:09 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:44:09 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:44:10 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:44:10 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:44:21 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:44:21 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:44:21 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:44:25 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:44:25 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:48:36 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:48:37 cmd.go:140: list 
+[INFO]: 2025/08/28 17:48:40 cmd.go:140: rmrem eve1
+[INFO]: 2025/08/28 17:48:46 cmd.go:140: setrem eve1 helloworld 1s
+[INFO]: 2025/08/28 17:48:46 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:48:46 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:48:52 cmd.go:140: list 
+[INFO]: 2025/08/28 17:48:53 cmd.go:140: clear 
+[INFO]: 2025/08/28 17:48:59 cmd.go:140: clear 
+[INFO]: 2025/08/28 17:49:01 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:49:01 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:50:47 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:50:48 cmd.go:140: help 
+[INFO]: 2025/08/28 17:50:52 cmd.go:140: list 
+[INFO]: 2025/08/28 17:50:56 cmd.go:140: add eve1 2025
+[INFO]: 2025/08/28 17:50:58 cmd.go:140: list 
+[INFO]: 2025/08/28 17:51:22 cmd.go:140: setrem eve1 hello 3s
+[INFO]: 2025/08/28 17:51:22 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:51:22 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:51:33 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:51:33 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:51:50 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:51:51 cmd.go:140: list 
+[INFO]: 2025/08/28 17:51:55 cmd.go:140: rmrem eve1
+[INFO]: 2025/08/28 17:52:01 cmd.go:140: setrem eve1 hello 3s
+[INFO]: 2025/08/28 17:52:01 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:52:01 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:52:02 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:52:02 json-storage.go:26: json storage: save ok
+[INFO]: 2025/08/28 17:52:11 json-storage.go:37: json storage: load ok
+[INFO]: 2025/08/28 17:52:11 scheduler.go:20: scheduler: reminder queued
+[INFO]: 2025/08/28 17:52:11 scheduler.go:29: scheduler: reminder scheduled
+[INFO]: 2025/08/28 17:52:15 cmd.go:140: exit 
+[INFO]: 2025/08/28 17:52:15 json-storage.go:26: json storage: save ok
+[INFO]: 2025/09/02 17:02:18 json-storage.go:37: json storage: load ok
+[INFO]: 2025/09/02 17:02:19 cmd.go:140: list 
+[INFO]: 2025/09/02 17:02:30 cmd.go:140: add eve1 2025
+[INFO]: 2025/09/02 17:02:31 cmd.go:140: list 
+[INFO]: 2025/09/02 17:02:38 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:02:42 cmd.go:140: list 
+[INFO]: 2025/09/02 17:02:43 cmd.go:140: list 
+[INFO]: 2025/09/02 17:02:47 cmd.go:140: add eve2 2024
+[INFO]: 2025/09/02 17:02:48 cmd.go:140: list 
+[INFO]: 2025/09/02 17:02:53 cmd.go:140: exit 
+[INFO]: 2025/09/02 17:02:53 json-storage.go:26: json storage: save ok
+[INFO]: 2025/09/02 17:06:04 json-storage.go:37: json storage: load ok
+[INFO]: 2025/09/02 17:06:05 cmd.go:140: list 
+[INFO]: 2025/09/02 17:06:06 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:06:10 cmd.go:140: add eve3 2025
+[INFO]: 2025/09/02 17:06:14 cmd.go:140: rm eve3
+[INFO]: 2025/09/02 17:06:16 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:06:18 cmd.go:140: add eve3
+[ERROR]: 2025/09/02 17:06:18 cmd.go:149: cmd=add args=["eve3"] err=format: add "event name" "date-time (optional)"
+[INFO]: 2025/09/02 17:06:21 cmd.go:140: add eve2 2024
+[INFO]: 2025/09/02 17:06:23 cmd.go:140: list 
+[INFO]: 2025/09/02 17:06:30 cmd.go:140: add eve2 2024
+[INFO]: 2025/09/02 17:06:31 cmd.go:140: list 
+[INFO]: 2025/09/02 17:08:24 cmd.go:140: exit 
+[INFO]: 2025/09/02 17:08:24 json-storage.go:26: json storage: save ok
+[INFO]: 2025/09/02 17:09:32 json-storage.go:37: json storage: load ok
+[INFO]: 2025/09/02 17:09:35 cmd.go:140: add eve1 2024
+[INFO]: 2025/09/02 17:09:38 cmd.go:140: add eve1 2025
+[ERROR]: 2025/09/02 17:09:38 cmd.go:149: cmd=add args=["eve1" "2025"] err=event with title "eve1" already exists
+[INFO]: 2025/09/02 17:09:40 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:09:40 cmd.go:140: list 
+[INFO]: 2025/09/02 17:09:41 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:09:44 cmd.go:140: rm eve1
+[INFO]: 2025/09/02 17:09:48 cmd.go:140: rm eve1
+[ERROR]: 2025/09/02 17:09:48 cmd.go:149: cmd=rm args=["eve1"] err=remove event "eve1" failed: can't find event by name: event not found
+[INFO]: 2025/09/02 17:09:51 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:09:52 cmd.go:140: list 
+[INFO]: 2025/09/02 17:09:52 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:09:53 cmd.go:140: exit 
+[INFO]: 2025/09/02 17:09:53 json-storage.go:26: json storage: save ok
+[INFO]: 2025/09/02 17:15:30 json-storage.go:37: json storage: load ok
+[INFO]: 2025/09/02 17:15:31 cmd.go:140: list 
+[INFO]: 2025/09/02 17:15:34 cmd.go:140: add eve1
+[ERROR]: 2025/09/02 17:15:34 cmd.go:149: cmd=add args=["eve1"] err=format: add "event name" "date-time (optional)"
+[INFO]: 2025/09/02 17:15:36 cmd.go:140: add eve1 2024
+[INFO]: 2025/09/02 17:15:38 cmd.go:140: list 
+[INFO]: 2025/09/02 17:15:43 cmd.go:140: rename eve1 eve2
+[INFO]: 2025/09/02 17:15:45 cmd.go:140: list 
+[INFO]: 2025/09/02 17:15:46 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:15:48 cmd.go:140: add eve1
+[ERROR]: 2025/09/02 17:15:48 cmd.go:149: cmd=add args=["eve1"] err=format: add "event name" "date-time (optional)"
+[INFO]: 2025/09/02 17:15:51 cmd.go:140: add eve1 2024
+[INFO]: 2025/09/02 17:15:53 cmd.go:140: list 
+[INFO]: 2025/09/02 17:15:54 cmd.go:140: rm eve1
+[INFO]: 2025/09/02 17:15:56 cmd.go:140: rm eve2
+[INFO]: 2025/09/02 17:15:57 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:15:58 cmd.go:140: clist 
+[INFO]: 2025/09/02 17:15:59 cmd.go:140: list 
+[INFO]: 2025/09/02 17:16:00 cmd.go:140: exit 
+[INFO]: 2025/09/02 17:16:00 json-storage.go:26: json storage: save ok
+[INFO]: 2025/09/02 17:18:01 json-storage.go:37: json storage: load ok
+[INFO]: 2025/09/02 17:18:06 cmd.go:140: list 
+[INFO]: 2025/09/02 17:18:07 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:18:24 cmd.go:140: add eve1 2025-01-01
+[INFO]: 2025/09/02 17:19:43 cmd.go:140: rm eve1
+[INFO]: 2025/09/02 17:19:46 cmd.go:140: list 
+[INFO]: 2025/09/02 17:19:47 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:19:49 cmd.go:140: exit 
+[INFO]: 2025/09/02 17:19:49 json-storage.go:26: json storage: save ok
+[INFO]: 2025/09/02 17:21:45 json-storage.go:37: json storage: load ok
+[INFO]: 2025/09/02 17:21:46 cmd.go:140: list 
+[INFO]: 2025/09/02 17:21:53 cmd.go:140: add eve1 2024
+[INFO]: 2025/09/02 17:21:53 cmd.go:140: list 
+[INFO]: 2025/09/02 17:21:54 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:21:56 cmd.go:140: rm eve1
+[INFO]: 2025/09/02 17:21:57 cmd.go:140: list 
+[INFO]: 2025/09/02 17:21:58 cmd.go:140: clear 
+[INFO]: 2025/09/02 17:21:58 cmd.go:140: exit 
+[INFO]: 2025/09/02 17:21:58 json-storage.go:26: json storage: save ok

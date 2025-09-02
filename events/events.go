@@ -51,6 +51,14 @@ func (e *Event) RemoveReminder() {
 	e.Reminder = nil;
 }
 
+func (e *Event) Rename(newTitle string) error {
+	if !ValidateTitle(newTitle) {
+		return errors.New("title length must be from 2 to 10 symbols and can contain only sybmols a-zA-Z0-9")
+	}
+	e.Title = newTitle;
+	return nil
+}
+
 func getNextId() string {
 	return uuid.New().String()
 }

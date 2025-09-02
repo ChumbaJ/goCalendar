@@ -150,19 +150,44 @@ func (cli *Cli) executor(input string) {
 		fmt.Println(err)
 		return
 	}
+
+	// Contextual success messages
+	switch command {
+	case "add":
+		fmt.Println("Event added.")
+	case "rm":
+		fmt.Println("Event removed.")
+	case "rename":
+		fmt.Println("Event renamed.")
+	case "setrem":
+		fmt.Println("Reminder set.")
+	case "rmrem":
+		fmt.Println("Reminder removed.")
+	}
 }
 
 func (cli *Cli) completer(d prompt.Document) []prompt.Suggest {
-	suggestions := make([]prompt.Suggest, 0, len(cli.commands));
-
-	for _, c := range cli.commands {
-		suggestions = append(suggestions, prompt.Suggest{
-			Text: c.name,
-			Description: c.description,
-		})
+	text := d.TextBeforeCursor()
+	parts := strings.Fields(text)
+	if len(parts) == 0 {
+		return cli.commandSuggestions(d.GetWordBeforeCursor())
 	}
 
-	return prompt.FilterHasPrefix(suggestions, d.GetWordBeforeCursor(), true)
+	cmdName := strings.ToLower(parts[0])
+	cmd, ok := cli.commands[cmdName]
+	if !ok {
+		return cli.commandSuggestions(d.GetWordBeforeCursor())
+	}
+
+	return prompt.FilterHasPrefix([]prompt.Suggest{{Text: cmd.name, Description: cmd.description}}, d.GetWordBeforeCursor(), true)
+}
+
+func (cli *Cli) commandSuggestions(prefix string) []prompt.Suggest {
+	suggestions := make([]prompt.Suggest, 0, len(cli.commands))
+	for _, c := range cli.commands {
+		suggestions = append(suggestions, prompt.Suggest{Text: c.name, Description: c.description})
+	}
+	return prompt.FilterHasPrefix(suggestions, prefix, true)
 }
 
 func (cli *Cli) Run() {
